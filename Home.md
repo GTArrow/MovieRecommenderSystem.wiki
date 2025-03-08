@@ -28,7 +28,7 @@ The **Movie Recommender System** is designed to provide personalized movie recom
 
 For more details on the project scope and requirements, check out the following pages:
 
-- [Project Proposal](ProjectProposal.md)  
-- [Requirements](Requirements.md)  
+- [Project Proposal](Project-Proposal)  
+- [Requirements](Requirements)  
 
 Stay tuned for updates and improvements!
