@@ -2,7 +2,11 @@
 
 ## Motivation
 
-With the overwhelming number of movies available today, users often struggle to find content that matches their preferences. Inspired by platforms like **Netflix**, this project aims to **simplify movie discovery** by providing personalized recommendations based on user interests. By leveraging the **IMDB movie dataset**, we aim to create a system that tailors recommendations to individual users, improving their viewing experience.
+With the overwhelming number of movies available on streaming platforms, users often struggle to find content that matches their preferences. Traditional recommendation systems rely on collaborative filtering or content-based filtering, which requires extensive user interaction data to generate meaningful suggestions. This leads to challenges such as the cold-start problem for new users and sparse data. As a result, many users are left with generic or inaccurate suggestions, leading to decision fatigue and a less enjoyable viewing experience.
+
+This project aims to build a **web-based movie recommendation system** that enhances personalized content discovery by integrating a Large Language Model (LLM) via API calls. Unlike traditional models, LLMs can infer user preferences from minimal input, making them particularly effective for new users. By leveraging well-crafted prompts, the system can provide movie suggestions based on natural language descriptions, creating a more dynamic and interactive recommendation experience.  
+
+The target users are movie lovers seeking personalized recommendations without needing an extensive watch history. Whether they are casual viewers looking for quick suggestions or users exploring niche genres, our platform will offer an intuitive way to register, set preferences, browse movie details, and discover content, just like Netflix. By combining LLM-driven intelligence with a seamless user interface, this project aims to make movie discovery smarter and more engaging.
 
 ## Objective
 
