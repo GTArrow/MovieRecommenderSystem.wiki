@@ -2,14 +2,14 @@
 
 ## Motivation
 
-With the overwhelming number of movies available on streaming platforms, users often struggle to find content that matches their preferences. Traditional recommendation systems rely on collaborative filtering or content-based filtering, which requires extensive user interaction data to generate meaningful suggestions. This leads to challenges such as the cold-start problem for new users and sparse data. As a result, many users are left with generic or inaccurate suggestions, leading to decision fatigue and a less enjoyable viewing experience.
+Finding the right movie to watch can be overwhelming with the vast number of options available on streaming platforms. Traditional recommendation systems rely on past interactions, making them ineffective for new users who lack viewing history (cold-start problem) or when data is sparse. As a result, users often receive generic suggestions that don’t match their tastes, leading to frustration and decision fatigue.
 
-This project aims to build a **web-based movie recommendation system** that enhances personalized content discovery by integrating a Large Language Model (LLM) via API calls. Unlike traditional models, LLMs can infer user preferences from minimal input, making them particularly effective for new users. By leveraging well-crafted prompts, the system can provide movie suggestions based on natural language descriptions, creating a more dynamic and interactive recommendation experience.  
+This project addresses these issues by building a **web-based movie recommendation system** that integrates a **Large Language Model (LLM) via API calls** to provide intelligent, personalized suggestions. Unlike traditional methods, LLMs can infer user preferences from minimal input, making recommendations more flexible and adaptive. By allowing users to interact naturally with the system—whether describing their favorite genres or asking for similar movies—the platform makes discovery more engaging and intuitive.
 
-The target users are movie lovers seeking personalized recommendations without needing an extensive watch history. Whether they are casual viewers looking for quick suggestions or users exploring niche genres, our platform will offer an intuitive way to register, set preferences, browse movie details, and discover content, just like Netflix. By combining LLM-driven intelligence with a seamless user interface, this project aims to make movie discovery smarter and more engaging.
+Our target users are **movie lovers seeking personalized recommendations** without needing a long watch history. Whether they’re casual viewers looking for quick suggestions or users exploring niche genres, this system will provide an easy-to-use interface to register, set preferences, and explore tailored recommendations.
 
 ## Objective
-The goal of this project is to develop a web-based movie recommendation system that enhances personalized content discovery by integrating a Large Language Model (LLM) for intelligent movie suggestions. The system will allow users to register, set preferences, explore movie details, and receive personalized recommendations through an intuitive and modern interface, similar to streaming platforms like Netflix.
+This project aims to develop a **web-based movie recommendation system** that offers personalized movie suggestions using LLM-powered recommendations and API-driven movie metadata. Users will be able to register, set preferences, browse movie details, and discover new content through an intuitive interface similar to streaming platforms like Netflix. The system will integrate user authentication, LLM-based recommendations, and real-time movie data from external APIs to create a seamless and engaging experience.
 
 ## Key Features
 
