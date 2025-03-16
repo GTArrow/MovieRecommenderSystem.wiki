@@ -36,19 +36,26 @@ This project builds a personalized movie recommendation web app that enhances us
 
 To stay within scope, the focus will be on core features, avoiding complex UI animations or excessive database operations. With a structured development plan and API-driven architecture, the project is feasible within one month while fulfilling the course requirements effectively.
 
-## Technical Implementation 
+## Technical Implementation
 
 ### Technical Stack & Architecture
-- **Next.js (Full-Stack)**
-- **Frontend**: Tailwind CSS for styling, shadcn/ui component libraries  
-- **Backend**: Next.js 13+ with App Router  
-- **State Management**: Server Components for backend logic  
+
+- **Full-Stack Framework**: Next.js  
+- **Styling & UI**: Tailwind CSS, shadcn/ui component libraries  
+- **State Management**: Zustand or React Query  
 - **API Handling**:  
   - API Routes for fetching and processing movie data  
   - Server Actions for handling user interactions and database mutations  
+- **Database & ORM**:  
+  - PostgreSQL for relational data storage  
+  - Prisma as the ORM for database access and management  
+- **Authentication & Security**:  
+  - NextAuth.js for user authentication (OAuth, credentials, session handling)  
 - **External Integrations**:  
-  - [TMDB API](https://developer.themoviedb.org/docs/getting-started): Fetches movie details, genres, ratings, and posters dynamically
-  - [GPT-4o API](https://platform.openai.com/docs/models/gpt-4o): Generate personalized movie recommendations based on user input and previous selections
+  - [[TMDB API](https://developer.themoviedb.org/docs/getting-started)](https://developer.themoviedb.org/docs/getting-started) for movie details, genres, ratings, and posters  
+  - [[GPT-4o API](https://platform.openai.com/docs/models/gpt-4o)](https://platform.openai.com/docs/models/gpt-4o) for generating personalized movie recommendations   
+- **Hosting & Deployment**:  
+  - [Vercel](https://vercel.com/) for seamless deployment and scalability
 
 ### Database Schema & Relationships
 <img width="993" alt="image" src="https://github.com/user-attachments/assets/4813f7c9-8658-44f7-82fb-4015f31f54cc" />
@@ -112,4 +119,4 @@ With only two team members, the work will be **evenly distributed** to cover bot
 - **Both Members**:  
   - Conduct thorough **frontend and backend testing**, debugging any authentication, API, or UI issues.  
   - Ensure smooth integration between **frontend UI and backend logic**.  
-  - Deploy the project on [Vercel](https://vercel.com/), finalize documentation, and prepare for submission.  
+  - Deploy the project on Vercel, finalize documentation, and prepare for submission.  
