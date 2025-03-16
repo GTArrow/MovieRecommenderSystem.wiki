@@ -29,6 +29,8 @@ This project builds a personalized movie recommendation web app that enhances us
 - Personalized movie recommendations generated through **GPT-4o API**, based on user preferences.  
 - A Top 10 list for each genre with the highest ratings.  
 - Search bar to find movies by title or genre that triggers **TMDB API call**.  
+- Filtering the movies by user selecting a genre from a dropdown
+- Sorting the movies by either recommendations rating, ascending alphabetical order, descending alphabetical order and year released (from the newest to the oldest)
 
 ### Movie Detail Page  
 - Displays movie poster, title, genres, description, and release year.  
@@ -61,31 +63,58 @@ To stay within scope, the focus will be on core features, avoiding complex UI an
 <img width="993" alt="image" src="https://github.com/user-attachments/assets/4813f7c9-8658-44f7-82fb-4015f31f54cc" />
 
 The system requires a **PostgreSQL database** to store user data, movie preferences, and interactions. Key tables include:  
-- **Users Table**  
-  - `id` (Primary Key)  
-  - `username`  
-  - `age`  
-  - `email`  
-  - `password` (hashed)  
-  - `created_at`  
+```sql
+Table users {
+  id integer [primary key]
+  username varchar(255) [not null, unique]
+  email varchar(255) [not null, unique]
+  email_verified boolean [note:"Whether the user's email is verified"]
+  age integer [note: 'Must be >= 0']
+  password varchar(255) [not null, note:'Only for credential-based login (hashed password)']
+  created_at timestamp
+  updated_at timestamp
+  provider_id string [note: "OAuth provider ID (e.g., Google)"]
+  provider_name String [note: "e.g., 'google', 'github'"]
+  access_token string [note:'OAuth token (caution)']
+}
 
-- **Movies Table**  
-  - `id` (Primary Key)  
-  - `title`  
-  - `genre`  
-  - `poster_url`  
-  - `description`  
-  - `release_year`  
-  - `rating`  
+Table user_preferences {
+  user_id integer
+  liked_movie_id integer [note: 'TMDB movie id']
+  liked_at timestamp
+  createdAt datetime
+  Primary Key (user_id, liked_movie_id)
+}
 
-- **User Preferences & Interactions**  
-  - `user_id` (Foreign Key → Users)  
-  - `movie_id` (Foreign Key → Movies)  
-  - `liked_movies` (List of liked/starred movies)  
-  - `preferred_genres` (Genres selected during onboarding)  
+Table sessions {
+  id integer [primary key]
+  user_id integer [not null, ref: > users.id]
+  session_token varchar(512) [not null, unique]
+  expires_at timestamp [not null]
+}
+
+Table user_preferred_genres {
+  user_id integer
+  genre_id integer [note: 'TMDB genre id']
+  createdAt datetime
+  Primary Key (user_id, genre_id)
+}
+
+Table search_history {
+  user_id integer
+  search_movie_id integer [note: 'TMDB movie id']
+  searched_at timestamp
+  id integer [primary key]
+  Primary Key (id) [increment]
+}
+
+// Relationships (Foreign Keys)
+Ref: user_preferences.user_id > users.id
+Ref: search_history.user_id > users.id
+```
 
 **File Storage Requirements:**  
-- **PostgreSQL** will store structured data (users, movies, preferences).
+- **PostgreSQL** will store structured data (users, preferences, search_history).
 - **Vercel Postgres** will support database hosting and management.
 - **TMDB API** will provide movie posters and metadata instead of storing large media files locally.    
 
@@ -96,9 +125,12 @@ With only two team members, the work will be **evenly distributed** to cover bot
 - Member A:
   - Set up Next.js project with Typescript and configure Tailwind CSS and shadcn/ui
   - Design and implement basic UI components and routings (Homepage and Login/Registration page).  
+  - Develope homepage UI, search bar for movie discovery and basic filter and sorting features.  
 - Member B:  
   - Set up PostgreSQL database and define schema using Prisma.
   - Establish API connections with TMDB API (fetch movie data) and GPT-4o API (personalized recommendations).
+  - Integrate the homepage search bar with TMDB API calls to fetch movie data.
+  - Develope backend for movie data filtering and sorting
 
 ### Week 2: User Features & Core Functionality  
 - Member A:  
@@ -111,10 +143,10 @@ With only two team members, the work will be **evenly distributed** to cover bot
 
 ### Week 3: Refinement & Improvements  
 - Member A:  
-  - Finalize homepage UI, including a Top 10 list per genre and search bar for movie discovery.  
+  - Finalize homepage UI, including a Top 10 list per genre ranked by movie ratings.  
   - Improve overall styling and add loading states & error handling for a better user experience.  
 - Member B:  
-  - Integrate the homepage search bar with TMDB API calls to fetch movie data.
+  - Finalize movie data fetching and suggesting backend.
   - Implement NextAuth.js for user authentication (GitHub/Google login).
   - Deploy a development database (Vercel Postgres) for team testing.
 
