@@ -60,7 +60,7 @@ To stay within scope, the focus will be on core features, avoiding complex UI an
   - [Vercel](https://vercel.com/) for seamless deployment and scalability
 
 ### Database Schema & Relationships
-<img width="993" alt="image" src="https://github.com/user-attachments/assets/4813f7c9-8658-44f7-82fb-4015f31f54cc" />
+![image](https://github.com/user-attachments/assets/5335ea10-95f8-47b6-8e66-71f60f13c9d3)
 
 The system requires a **PostgreSQL database** to store user data, movie preferences, and interactions. Key tables include:  
 ```sql
