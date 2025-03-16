@@ -22,7 +22,7 @@ This project builds a personalized movie recommendation web app that enhances us
 
 ### **User Authentication & Authorization**  
 - Users must **register and log in** to access personalized recommendations.  
-- Authentication is handled securely using **NextAuth.js or Firebase Auth**, supporting email/password and third-party logins (Google, GitHub, etc.).  
+- Authentication is handled securely using **NextAuth.js**, supporting email/password and third-party logins (Google, GitHub, etc.).  
 - **Authorization ensures data privacy**, restricting access to personal movie lists and settings.
 
 ### **Homepage & Recommendations**  
@@ -47,12 +47,13 @@ To stay within scope, the focus will be on core features, avoiding complex UI an
   - API Routes for fetching and processing movie data  
   - Server Actions for handling user interactions and database mutations  
 - **External Integrations**:  
-  - **TMDB API**: Fetches movie details, genres, ratings, and posters dynamically
-  - **GPT-4o API**: Generate personalized movie recommendations based on user input and previous selections
+  - [TMDB API](https://developer.themoviedb.org/docs/getting-started): Fetches movie details, genres, ratings, and posters dynamically
+  - [GPT-4o API](https://platform.openai.com/docs/models/gpt-4o): Generate personalized movie recommendations based on user input and previous selections
 
 ### Database Schema & Relationships
-The system requires a **PostgreSQL database** to store user data, movie preferences, and interactions. Key tables include:  
+<img width="993" alt="image" src="https://github.com/user-attachments/assets/4813f7c9-8658-44f7-82fb-4015f31f54cc" />
 
+The system requires a **PostgreSQL database** to store user data, movie preferences, and interactions. Key tables include:  
 - **Users Table**  
   - `id` (Primary Key)  
   - `username`  
@@ -88,7 +89,7 @@ With only two team members, the work will be **evenly distributed** to cover bot
 - **Member A (Frontend & UI/UX)**:  
   - Set up **Next.js project**, configure **Tailwind CSS**, and design basic UI components (homepage, login, movie detail page).  
 - **Member B (Backend & API Integration)**:  
-  - Implement **user authentication** using **NextAuth.js or Firebase Auth** for secure login and registration.  
+  - Implement **user authentication** using **NextAuth.js** for secure login and registration.  
   - Set up **PostgreSQL database** and establish API connections with **TMDB API** and **GPT-4o API**.  
 
 ### **Week 2: User Features & Core Functionality**  
@@ -109,8 +110,6 @@ With only two team members, the work will be **evenly distributed** to cover bot
 
 ### **Week 4: Testing, Debugging & Deployment**  
 - **Both Members**:  
-  - Conduct **frontend and backend testing**, debugging any authentication, API, or UI issues.  
+  - Conduct thorough **frontend and backend testing**, debugging any authentication, API, or UI issues.  
   - Ensure smooth integration between **frontend UI and backend logic**.  
-  - Deploy the project on **Vercel or Firebase**, finalize documentation, and prepare for submission.  
-
-By following this structured plan, we ensure that the key features are implemented efficiently within the timeframe, meeting both functional and course requirements.
+  - Deploy the project on [Vercel](https://vercel.com/), finalize documentation, and prepare for submission.  
