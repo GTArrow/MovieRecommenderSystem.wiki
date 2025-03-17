@@ -59,7 +59,11 @@ To stay within scope, the focus will be on core features, avoiding complex UI an
 - **Hosting & Deployment**:  
   - [Vercel](https://vercel.com/) for seamless deployment and scalability
 
-### Database Schema & Relationships
+### Database Schema & Relationships 
+This database is designed to store user authentication, preferences, and interactions, ensuring a personalized movie recommendation experience while dynamically fetching movie details from the TMDB API. The **users table** supports both credential-based and OAuth logins, with fields for usernames, emails, hashed passwords, and OAuth provider details.  
+
+To capture user preferences, the **user_preferences table** stores liked movies using TMDB movie IDs, while the **user_preferred_genres table** tracks user-selected favorite genres. The **search_history table** logs user searches to enhance recommendations, and the **sessions table** manages authentication tokens for logged-in users.
+
 ![image](https://github.com/user-attachments/assets/5335ea10-95f8-47b6-8e66-71f60f13c9d3)
 
 The system requires a **PostgreSQL database** to store user data, movie preferences, and interactions. Key tables include:  
