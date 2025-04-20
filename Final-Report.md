@@ -1,9 +1,18 @@
+# Final Report
+
+Created: April 18, 2025 3:21 PM
+Class: ECE1724 react
+
 # Movie Recommender System - Final Report
 
 ## Team Information
 
 - Member 1: Yixuan Liu (1003238793), [yixuann.liu@mail.utoronto.ca](mailto:yixuann.liu@mail.utoronto.ca)
 - Member 2: Yijun Chen (1003045518), [liloliver.chen@mail.utoronto.ca](mailto:liloliver.chen@mail.utoronto.ca)
+
+## Video Demo
+
+Here’s the video demo link:
 
 ## Motivation
 
@@ -23,7 +32,7 @@ The system integrates **secure user authentication**, **personalized recommendat
 
 ### 1. User Authentication
 
-Access to personalized content is gated by secure authentication. Users must **sign up**, **log in**, or **log out** through a flexible authentication system built with **betterauth**, which supports both traditional email/password credentials and Google OAuth.
+Access to personalized content is gated by secure authentication. Users must **sign up**, **log in**, or **log out** through a flexible authentication system built with **BetterAuth**, which supports both traditional email/password credentials and Google OAuth.
 
 - **Sign Up**: New users register by providing a username, email, password, and optionally their age. All fields are validated to ensure proper formatting and data integrity.
 - **Sign In**: Returning users log in using either email/password or their Google account.
@@ -47,7 +56,7 @@ Users can:
 
 The homepage serves as the central hub for content discovery, designed to be both dynamic and personalized. It includes:
 
-- An **interactive search bar** powered by the **TMDB Search API**, allowing users to search movies by title. The input is **debounced** to limit unnecessary API calls, and results are displayed in a **dropdown menu**. Clicking on any result instantly **navigates to the corresponding movie detail page**, creating a smooth and responsive user experience.
+- An **interactive search bar** powered by the **TMDB Search API**, allowing users to search movies by title. The input is debounced to limit unnecessary API calls, and results are displayed in a dropdown menu. Clicking on any result instantly navigates to the corresponding movie detail page, creating a smooth and responsive user experience.
 - A **Top 10 recent popular movies** list showcasing trending titles, helping users stay updated with what’s hot.
 - **Personalized movie recommendations** generated through the **GPT-4o API**, tailored to each user’s genre and movie preferences. These recommendations adapt based on user interactions and serve as the core feature for individualized content discovery.
 
@@ -55,7 +64,7 @@ The homepage serves as the central hub for content discovery, designed to be bot
 
 Each movie detail page displays:
 
-- The **poster**, **title**, **genres**, and **description** of the selected movie.
+- The poster, title, genres, and description of the selected movie.
 - UI elements for:
     - **Like** (mark as favorite)
     - **Add to Watchlist** (track viewing history)
@@ -88,7 +97,6 @@ This project delivers a personalized, web-based movie recommendation system with
 - **External APIs**:
     - [TMDB API](https://developer.themoviedb.org/docs/getting-started) for movie metadata
     - [GPT-4o API](https://platform.openai.com/docs/models/gpt-4o) for personalized recommendations
-- **Deployment**: Hosted on [Vercel](https://vercel.com/) with automatic builds and global CDN
 
 ### Database Schema & Relationships
 
@@ -115,23 +123,21 @@ User
 **File Storage Requirements:**
 
 - **PostgreSQL** will store structured data (users, preferences, search_history).
-- **Vercel Postgres** will support database hosting and management.
 - **TMDB API** will provide movie posters and metadata instead of storing large media files locally.
 
-## External Packages/API Summary
+### External Packages/API Summary
 
-### UI & UX
+**UI & UX**
 
 | Package | Purpose |
 | --- | --- |
 | `tailwindcss` | Utility-first CSS framework |
-|  |  |
 | `lucide-react` | Icon set (e.g., `Heart`, `LogOut`, `UserCircle`) |
 | `shadcn/ui` (via Radix UI) | Modular components like Dialog, Input, Command, etc. |
 | `sonner` | Toast notifications for UI feedback |
 | `@dicebear/core` + `@dicebear/collection` | Random avatar generation |
 
-### Backend / API Integration
+**Backend / API Integration**
 
 | Package | Purpose |
 | --- | --- |
@@ -140,7 +146,7 @@ User
 
 TMDB API is also used, but doesn’t require a library. We call it directly from `/api/search` or `/api/movies` or `/api/movies/[id]` route using fetch.
 
-### Auth, DB
+**Auth, DB**
 
 | Package | Purpose |
 | --- | --- |
@@ -156,13 +162,13 @@ This section provides a step-by-step walkthrough of how users interact with the 
 
 The navigation bar is consistent across all pages, providing easy access to essential features:
 
-- **Homepage Button** (🏠)
+- **Homepage Button**
     
     On most pages, this button is visible and takes the user directly back to the homepage.
     
     📷 *[Navbar with Homepage Button Screenshot]*
     
-- **Previous Button** (←)
+- **Previous Button**
     
     When viewing a movie detail page, the homepage button is replaced with a **“Previous”** button. This lets the user navigate back to the last viewed movie detail (or page in history).
     
@@ -353,57 +359,55 @@ At the bottom, a scrollable “You Might Also Like” section suggests similar m
 If you see `UnknownAtRules` warnings, install the Tailwind CSS VSCode extension and configure your settings: [Fix Guide](https://stackoverflow.com/questions/65247279/unknown-at-rule-tailwind-cssunknownatrules)
 - **Testing**: Not implemented yet. Will be added in future development steps.
 
-### Cloud storage configuration
+### Environment Variables
 
-We don’t have cloud storage. Please ignore it.
+Copy the `.env.example` file to a `.env.local` file in the root directory to store your sensitive environment-specific configurations. Below are the required variables and their purposes:
 
-## **Deployment Information**
+```
+TMDB_API_KEY=              # Your TMDB API key for fetching movie data
+DATABASE_URL=              # PostgreSQL connection string (e.g. postgresql://user:pass@localhost:5432/moviedb)
+BETTER_AUTH_SECRET=        # Secret key for Better Auth session encryption
+GOOGLE_CLIENT_ID=          # Google OAuth client ID
+GOOGLE_CLIENT_SECRET=      # Google OAuth client secret
+BETTER_AUTH_URL=http://localhost:3000  # Auth URL base (typically localhost in dev)
+NODE_ENV=development       # Node environment (use 'development' locally)
+OPENAI_API_KEY=            # Optional: OpenAI API key (if using GPT features)
+NEXT_PUBLIC_ENABLE_GPT=false  # Public toggle to enable GPT-based features (set to 'true' to activate)
 
-The application is deployed on **Vercel**, a cloud platform optimized for Next.js applications. Vercel handles both the frontend and backend (API routes) seamlessly, making it easy to push updates and manage deployment with Git integration.
+```
 
-You can access the live application at:
-
-🔗 [**https://your-app-name.vercel.app**](https://your-app-name.vercel.app/) (replace with actual URL)
-
-Deployment features include:
-
-- Continuous deployment via GitHub integration
-- Automatic HTTPS and custom domain support
-- Environment variable management for API keys and secrets
-- Scalable backend functions via Next.js API routes
-
-This setup allows us to deploy a full-stack app efficiently with minimal configuration.
+Note: Never commit the `.env.local` file to version control, which is already listed in `.gitignore`.
 
 ## **Individual Contributions**
 
-### **Yixuan Liu (focused on Frontend & UI/UX)**
+### **Yixuan Liu** – *Frontend & UI/UX, GPT Integration*
 
-- Set up the **Next.js project** with TypeScript, Tailwind CSS, and shadcn/ui component library.
-- Built and styled core UI components including the **homepage**, **login/registration page**, **search bar**, and **movie detail page**.
-- Implemented **routing structure** and **navigation flow** for the app.
-- Developed UI features for **search, sorting, and filtering** of movie results.
-- Designed and implemented the **user profile page** to manage preferences and liked movies.
-- Finalized the UI for the **Top 10 list per genre** on the homepage.
-- Added **loading states, error handling**, and overall styling improvements for responsiveness and polish.
-- Participated in **frontend testing**, bug fixing, and deployment readiness.
-- Collaborated on **documentation and final deliverables**.
+- Designed and implemented the frontend using **Next.js**, **Tailwind CSS**, and **shadcn/ui**
+- Built responsive UI components for homepage, nav bar, search bar and movie detail page
+- Implemented **GPT-4o API** integration for generating personalized recommendations
+- Handled dynamic rendering of recommendations and scrollable movie lists
+- Styled and structured the profile page layout and interactions
+- Collaborated on documentation and final deliverables
 
-### **Yijun Chen (focused on Backend & API Integration)**
+### **Yijun Chen** – *Backend, API Integration & Authentication*
 
-- Set up the **PostgreSQL database** and defined the schema using Prisma ORM.
-- Integrated the **TMDB API** for movie data and **GPT-4o API** for personalized recommendations.
-- Developed backend logic for **search, filtering, and sorting** movies.
-- Built API routes for **storing and fetching user preferences** (liked movies and genres).
-- Processed **GPT-4o API calls** and parsed recommendation responses.
-- Implemented **NextAuth.js** for user authentication (OAuth with GitHub/Google).
-- Deployed the **development database** (e.g., Vercel Postgres) for team testing.
-- Participated in backend testing, API debugging, and final deployment on **Vercel**.
-- Contributed to **documentation and final deliverables**.
+- Implemented the complete sign-up, sign-in, and OAuth login flow using **BetterAuth**
+- Developed **API Routes** and **Server Actions** for backend logic and data processing
+- Integrated external services: **TMDB API** for movie data
+- Set up and managed the **PostgreSQL** database using **Prisma ORM**
+- Built backend logic for updating liked genres and movies from the profile page
+- Handled secure session management and server-client communication
+- Contributed to documentation and final deliverables
 
 ## **Lessons Learned and Concluding Remarks**
 
-As beginner-level web developers, this project was a hands-on learning experience that pushed us to explore the full development cycle—from planning to deployment. One of the biggest lessons was working with **Next.js**, which we were initially unfamiliar with. Along the way, we learned how to set up the framework properly, integrate authentication using **NextAuth.js**, and deploy smoothly with **Vercel**. Each part required trial and error, but it gave us a much better understanding of how modern full-stack apps are structured.
+We gained both technical and collaborative skills while building a functional, full-stack movie recommendation system. Here are some key lessons:
 
-We also realized that **UI development often involves back-and-forth adjustments**, especially after adding logic or changing data structures. Small changes in backend responses or component props often required us to revisit and tweak multiple frontend parts. In hindsight, spending more time upfront on designing a **clear interface and data model** would have saved us time and confusion later on.
+- **Design the database schema clearly from the start** to avoid repeated changes and complex migrations.
+- Once the **UI structure is settled**, define all necessary API actions early on. This helps clarify data flow and prevents misalignment between frontend and backend logic.
+- Working with **Next.js**, a framework we were initially unfamiliar with, taught us how to set up routing, handle server-side logic, and manage full-stack architecture efficiently.
+- **UI development is iterative**—small changes in logic or API responses often required multiple frontend updates. A well-defined interface and data model upfront would have streamlined this process.
+- To keep the **codebase organized**, we learned to follow common conventions such as separating **components**, **utils**, **lib**, and **types** into clearly structured folders. This made the code easier to navigate and maintain.
+- Integration with third-party services like **TMDB** and **GPT-4o** reinforced the importance of carefully reading documentation, managing API limitations, and handling edge cases.
 
-Finally, working with third-party APIs like **TMDB** and **GPT-4o** helped us appreciate the importance of reading documentation carefully and handling edge cases gracefully. Overall, this project gave us confidence in using real-world tools, taught us to collaborate effectively, and helped us understand the value of planning, iteration, and clean architecture.
+This project gave us practical experience with a modern web stack and helped us improve both technically and collaboratively. It strengthened our confidence in building full-stack apps and taught us the value of planning, iteration, and clean code organization.
