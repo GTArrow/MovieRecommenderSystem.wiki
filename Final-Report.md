@@ -1,8 +1,3 @@
-# Final Report
-
-Created: April 18, 2025 3:21 PM
-Class: ECE1724 react
-
 # Movie Recommender System - Final Report
 
 ## Team Information
