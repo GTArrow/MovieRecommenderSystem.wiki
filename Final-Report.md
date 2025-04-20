@@ -247,13 +247,13 @@ After logging in, users land on the homepage, which features:
     
     A scrollable row of cards showing trending movies with poster, title, and genres.
     
-    📷 *[Top 10 Movies Screenshot]*
+<img width="1071" alt="image" src="https://github.com/user-attachments/assets/900441b0-a4e3-46a6-bb84-f5ae002b8b97" />
     
 3. **Movies Recommended for You**
     
     Personalized recommendations generated via GPT-4o, displayed in a horizontal scrollable list.
     
-    📷 *[Recommended Movies Screenshot]*
+<img width="1056" alt="image" src="https://github.com/user-attachments/assets/a95d9c09-5297-4a1a-803e-4cdc4075571f" />
     
 
 ### Movie Detail Page
@@ -266,11 +266,12 @@ Clicking a movie opens its detail page with the following:
     - **Add to Watchlist** (currently UI-only)
     - **Share** (opens a dialog)
 
-<img width="1050" alt="image" src="https://github.com/user-attachments/assets/ed1eed0a-e300-4ac4-a649-087f97860142" />
+<img width="1003" alt="image" src="https://github.com/user-attachments/assets/745eeb5b-62aa-46ec-a968-3de4bf2a849c" />
 
 At the bottom, a scrollable “You Might Also Like” section suggests similar movies based on the selected title and user preferences.
 
-📷 *[Movie Detail Page Screenshot]*
+<img width="1066" alt="image" src="https://github.com/user-attachments/assets/5a094fb8-3a3d-4995-8939-de5b887d14b0" />
+
 
 ## **Development Guide**
 
