@@ -221,7 +221,7 @@ Accessible via the navbar, the profile page allows users to manage their account
     
 3. **Movie Preferences**
     
-    View your liked movies and watch history. You can edit both via a movie selection modal. The movie list is generated using a **zero-shot GPT-4o API call**, which offers strong initial suggestions even without prior user input. (The watch history section is not editable now, will be implemented in future)
+    View your liked movies and watch history. You can edit liked movies via a movie selection modal by selecting your liked movies from recommendations. The recommended movie list is generated using a **GPT-4o API call** based on your current liked genres and movies. The watch history section is not editable now, and tracking watch history will be implemented in future.
     
 <img width="1437" alt="image" src="https://github.com/user-attachments/assets/68f7a668-8355-410f-b2d5-9e6299568983" />
 <img width="1400" alt="image" src="https://github.com/user-attachments/assets/94f3691b-be4a-4617-96c2-2db7d6720b4c" />
